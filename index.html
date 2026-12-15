@@ -4,15 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f5f0e8" />
-  <title>The Rosewood Family Book</title>
+  <meta name="description" content="The Rosewood Dynasty family book: a record of family, heritage, and memory." />
+  <title>The Rosewood Dynasty — Family Book</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{--paper:#f7f3eb;--ink:#302a28;--muted:#81756d;--rose:#b78983;--rose-dark:#815c59;--line:#ded4c8;--card:#fffdf9;--gold:#b49a6a}
-    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Jost,sans-serif}
     .cover{min-height:290px;padding:58px 24px 48px;text-align:center;background:linear-gradient(135deg,#eee4dc,#f7f3eb 55%,#e9ded8);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-    .cover:before,.cover:after{content:"✦";position:absolute;color:#c5a79f;font-size:34px;opacity:.65}.cover:before{left:10%;top:35%}.cover:after{right:11%;bottom:25%}
+    .cover:before,.cover:after{content:"✦";position:absolute;color:#c5a79f;font-size:34px;opacity:.65}
+    .cover:before{left:10%;top:35%}.cover:after{right:11%;bottom:25%}
     .eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:var(--rose-dark)}
     h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif}
     h1{font-size:clamp(48px,8vw,82px);font-weight:500;line-height:.95;margin:18px 0 12px}
@@ -22,37 +25,47 @@
     .nav-btn,.action{border:1px solid var(--line);background:transparent;color:var(--rose-dark);padding:10px 17px;letter-spacing:.1em;text-transform:uppercase;font-size:10px;transition:.2s}
     .nav-btn.active,.nav-btn:hover,.action:hover{background:var(--rose-dark);border-color:var(--rose-dark);color:white}
     main{max-width:1180px;margin:0 auto;padding:38px 24px 70px}
-    .section-head{text-align:center;margin:0 0 30px}.section-head h2{font-size:42px;font-weight:500;margin:0 0 4px}.section-head p{color:var(--muted);font-size:13px;margin:0}
+    .section-head{text-align:center;margin:0 0 30px}
+    .section-head h2{font-size:42px;font-weight:500;margin:0 0 4px}
+    .section-head p{color:var(--muted);font-size:13px;margin:0}
     .toolbar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px}
     .tree-wrap{overflow-x:auto;padding:16px 5px 30px}
-    .tree{min-width:720px;display:flex;flex-direction:column;align-items:center;gap:22px}
-    .generation{display:flex;justify-content:center;align-items:flex-start;gap:24px;position:relative;width:100%}
-    .generation:not(:first-child):before{content:"";position:absolute;top:-23px;left:50%;height:22px;border-left:1px solid var(--gold)}
-    .person{width:156px;min-height:194px;border:1px solid var(--line);background:var(--card);padding:10px;text-align:center;position:relative;transition:transform .2s,box-shadow .2s;cursor:pointer}
-    .person:hover{transform:translateY(-4px);box-shadow:0 10px 25px #5d40301c}
-    .person img{width:100%;height:125px;object-fit:cover;background:#e9dfd6;display:block;filter:saturate(.8)}
-    .placeholder{width:100%;height:125px;background:linear-gradient(145deg,#e9ddd3,#f5ede5);display:grid;place-items:center;color:#aa8a80;font-family:"Cormorant Garamond",serif;font-size:38px}
-    .person .name{font:600 19px "Cormorant Garamond",serif;margin:8px 0 0}.person .dates{font-size:10px;color:var(--muted);letter-spacing:.08em}
+    .tree{position:relative;margin:0 auto;min-width:720px}
+    .tree-connectors{position:absolute;inset:0;pointer-events:none;overflow:visible}
+    .generation{height:190px;display:flex;justify-content:center;gap:24px;position:relative;z-index:1}
+    .person{flex:0 0 156px;height:190px;border:1px solid var(--line);background:var(--card);padding:10px;text-align:center;transition:transform .2s,box-shadow .2s;cursor:pointer;color:var(--ink)}
+    .person:hover,.person:focus-visible{transform:translateY(-4px);box-shadow:0 10px 25px #5d40301c;outline:1px solid var(--rose)}
+    .person img{width:100%;height:112px;object-fit:cover;background:#e9dfd6;display:block;filter:saturate(.8)}
+    .placeholder{width:100%;height:112px;background:linear-gradient(145deg,#e9ddd3,#f5ede5);display:grid;place-items:center;color:#aa8a80;font-family:"Cormorant Garamond",serif;font-size:38px}
+    .person .name{font:600 19px/1.1 "Cormorant Garamond",serif;margin:8px 0 4px}
+    .person .dates{font-size:10px;color:var(--muted);letter-spacing:.08em}
     .person .tag{font-size:9px;color:var(--rose-dark);text-transform:uppercase;letter-spacing:.13em;margin-top:4px}
-    .couple{display:flex;gap:14px;position:relative}.couple:after{content:"";position:absolute;top:50%;left:50%;width:14px;border-top:1px solid var(--gold);transform:translateX(-50%)}
-    .connector{height:22px;border-left:1px solid var(--gold);margin-top:-22px}
+    .generation-label{text-align:center;color:var(--rose-dark);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px}
+    .generation-block{margin-bottom:54px}
     .hint{text-align:center;color:var(--muted);font-size:12px;margin:5px 0 0}
     .profiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}
     .profile-card{background:var(--card);border:1px solid var(--line);padding:22px;cursor:pointer;transition:.2s}
-    .profile-card:hover{border-color:var(--rose);transform:translateY(-2px)}
-    .profile-card h3{font-size:25px;font-weight:500;margin:0 0 3px}.profile-card p{font-size:12px;color:var(--muted);margin:0}
+    .profile-card:hover,.profile-card:focus-visible{border-color:var(--rose);transform:translateY(-2px);outline:none}
+    .profile-card h3{font-size:25px;font-weight:500;margin:0 0 3px}
+    .profile-card p{font-size:12px;color:var(--muted);margin:0}
     .profile-card .view{display:block;color:var(--rose-dark);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-top:16px}
     .about{max-width:700px;margin:0 auto;background:var(--card);border:1px solid var(--line);padding:30px;text-align:center;color:var(--muted);line-height:1.8;font-size:14px}
     footer{text-align:center;border-top:1px solid var(--line);padding:26px;color:var(--muted);font:italic 17px "Cormorant Garamond",serif}
     .modal-backdrop{display:none;position:fixed;inset:0;background:#211b19a8;z-index:10;padding:20px;align-items:center;justify-content:center}
-    .modal-backdrop.open{display:flex}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--gold);padding:28px;position:relative;box-shadow:0 20px 70px #0004}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:var(--paper);border:1px solid var(--gold);padding:28px;position:relative;box-shadow:0 20px 70px #0004}
     .close{position:absolute;right:15px;top:12px;border:0;background:none;color:var(--muted);font-size:24px}
-    .bio-top{display:flex;gap:22px;align-items:center;margin:0 0 24px}.bio-top img,.bio-placeholder{width:130px;height:155px;object-fit:cover;background:#e8ddd3;flex:none}
+    .bio-top{display:flex;gap:22px;align-items:center;margin:0 0 24px}
+    .bio-top img,.bio-placeholder{width:130px;height:155px;object-fit:cover;background:#e8ddd3;flex:none}
     .bio-placeholder{display:grid;place-items:center;color:#aa8a80;font:40px "Cormorant Garamond",serif}
-    .bio-top h2{font-size:39px;font-weight:500;margin:0}.bio-top .meta{font-size:11px;color:var(--rose-dark);letter-spacing:.13em;text-transform:uppercase}
-    .bio-body{font-size:14px;line-height:1.8;color:#625852;white-space:pre-line}.bio-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-    .fact{border-top:1px solid var(--line);padding:10px 0}.fact b{display:block;font-size:9px;color:var(--rose-dark);letter-spacing:.13em;text-transform:uppercase;font-weight:500}.fact span{font:18px "Cormorant Garamond",serif}
-    .empty-note{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line)}
+    .bio-top h2{font-size:39px;font-weight:500;margin:0}
+    .bio-top .meta{font-size:11px;color:var(--rose-dark);letter-spacing:.13em;text-transform:uppercase}
+    .bio-body{font-size:14px;line-height:1.8;color:#625852;white-space:pre-line}
+    .bio-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+    .fact{border-top:1px solid var(--line);padding:10px 0}
+    .fact b{display:block;font-size:9px;color:var(--rose-dark);letter-spacing:.13em;text-transform:uppercase;font-weight:500}
+    .fact span{font:18px "Cormorant Garamond",serif}
+    [hidden]{display:none!important}
     @media(max-width:600px){main{padding:28px 15px 50px}.bio-top{align-items:flex-start;gap:14px}.bio-top img,.bio-placeholder{width:100px;height:130px}.bio-top h2{font-size:31px}.modal{padding:22px 18px}.cover{padding-top:48px}}
   </style>
 </head>
@@ -67,81 +80,274 @@
       <button class="nav-btn" data-view="about">Our Heritage</button>
     </nav>
   </header>
+
   <main>
     <section id="tree-view">
       <div class="section-head"><h2>The Family Tree</h2><p>Every branch tells a story. Select a portrait to discover theirs.</p></div>
       <div class="toolbar"><button class="action" id="show-all">View all biographies</button></div>
       <div class="tree-wrap"><div class="tree" id="tree"></div></div>
-      <p class="hint">The portraits and biographies are sample entries. Replace them with your family’s details.</p>
+      <p class="hint">Add a portrait and biography for each member in the family data inside <code>index.html</code>.</p>
     </section>
     <section id="people-view" hidden>
-      <div class="section-head"><h2>Those Who Came Before</h2><p>Meet the people who shaped the Rosewood name.</p></div>
+      <div class="section-head"><h2>Those Who Carry the Name</h2><p>Meet the people who make up the Rosewood family.</p></div>
       <div class="profiles" id="profiles"></div>
     </section>
     <section id="about-view" hidden>
       <div class="section-head"><h2>Our Heritage</h2><p>A name carried through generations.</p></div>
-      <div class="about" id="heritage">For generations, the Rosewood name has stood for family, tradition, and an enduring connection to the magical world. This book preserves the stories, achievements, and memories of those who came before us—and those who will carry the name into the future.<br><br><em>“A family is not merely a line of descent, but a legacy lovingly kept.”</em></div>
+      <div class="about">The Rosewood name carries a long-standing connection to the magical world. This book preserves the stories, achievements, and memories of the family—and the people who will carry its name into the future.<br><br><em>“A family is not merely a line of descent, but a legacy lovingly kept.”</em></div>
     </section>
   </main>
+
   <footer>“Our roots hold us; our branches let us grow.”</footer>
+
   <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="bio-name">
     <article class="modal">
       <button class="close" id="close-modal" aria-label="Close biography">×</button>
-      <div class="bio-top"><div class="bio-placeholder" id="bio-initial">R</div><div><div class="meta" id="bio-role"></div><h2 id="bio-name">Name</h2><div class="meta" id="bio-dates"></div></div></div>
+      <div class="bio-top">
+        <div class="bio-placeholder" id="bio-portrait">R</div>
+        <div><div class="meta" id="bio-role"></div><h2 id="bio-name">Name</h2><div class="meta" id="bio-dates"></div></div>
+      </div>
       <div class="bio-body" id="bio-story"></div>
       <div class="bio-facts" id="bio-facts"></div>
     </article>
   </div>
+
   <script>
-    // Edit this array to add your real family members, portraits and biographies.
-    // image accepts a relative path (for example: images/person.jpg) or an image URL.
-    // parentIds connect each person to their parents in the family tree.
+    // FAMILY DATA
+    // Add each relative here. image can be a URL or a file path such as "images/love-rosewood.jpg".
+    // parentIds must match the id values of that person's parents.
     const family = [
-      {id:"septimus",name:"Septimus Rosewood",role:"Family Patriarch",dates:"1842 – 1911",generation:1,parentIds:[],image:"",story:"The founding patriarch of this branch of the Rosewood family. Add his history, personality, magical achievements, and the stories passed down through the generations.",facts:{House:"Unknown",Occupation:"Founder",Blood status:"Unknown"}},
-      {id:"elara",name:"Elara Rosewood",role:"Family Matriarch",dates:"1848 – 1920",generation:1,parentIds:[],image:"",story:"A respected matriarch remembered for her warmth, determination, and devotion to her family. Replace this text with her biography.",facts:{House:"Unknown",Occupation:"Matriarch",Known for:"Her legacy"}},
-      {id:"alder",name:"Alder Rosewood",role:"Heir",dates:"1870 – 1944",generation:2,parentIds:["septimus","elara"],image:"",story:"The next generation of the Rosewood line. Add details about his childhood, family, education, and place in the dynasty.",facts:{House:"Unknown",Occupation:"Unknown",Lineage:"Rosewood"}},
-      {id:"florence",name:"Florence Rosewood",role:"Family Member",dates:"1874 – 1952",generation:2,parentIds:["septimus","elara"],image:"",story:"Add Florence’s story here: her relationships, accomplishments, and the memories that have kept her name alive.",facts:{House:"Unknown",Occupation:"Unknown",Lineage:"Rosewood"}},
-      {id:"edmund",name:"Edmund Rosewood",role:"The Current Line",dates:"1901 – 1978",generation:3,parentIds:["alder"],image:"",story:"Add the biography of this generation here. Include their family connections and any important events in the history of the Rosewood name.",facts:{House:"Unknown",Occupation:"Unknown",Lineage:"Rosewood"}},
-      {id:"love",name:"Love Rosewood",role:"The New Generation",dates:"Present day",generation:4,parentIds:["edmund"],image:"",story:"A member of the Rosewood Dynasty. Write Love’s full biography here, including her family, personality, education at Hogwarts, achievements, and the legacy she hopes to leave behind.",facts:{House:"Ravenclaw",School:"Hogwarts School of Witchcraft and Wizardry",Known for:"Curiosity and determination"}}
+      {
+        id: "father", name: "Father Rosewood", role: "Family Patriarch", generation: 1,
+        parentIds: [], image: "", dates: "",
+        story: "The father of Francis and Love Rosewood. He works as an Auror for the Ministry of Magic. Add his name, history, personality, and further details here.",
+        facts: { "Occupation": "Auror", "Family": "Husband and father" }
+      },
+      {
+        id: "mother", name: "Mother Rosewood", role: "Family Matriarch", generation: 1,
+        parentIds: [], image: "", dates: "",
+        story: "The mother of Francis and Love Rosewood. She is a potion scientist. Add her name, research, history, personality, and further details here.",
+        facts: { "Occupation": "Potion Scientist", "Family": "Wife and mother" }
+      },
+      {
+        id: "francis", name: "Francis Rosewood", role: "Eldest Child", generation: 2,
+        parentIds: ["father", "mother"], image: "", dates: "",
+        story: "Francis is one year older than Love and is part of the next generation of the Rosewood family. Add his full biography here.",
+        facts: { "Family": "Older sibling of Love", "Lineage": "Rosewood" }
+      },
+      {
+        id: "love", name: "Love Rosewood", role: "The Next Generation", generation: 2,
+        parentIds: ["father", "mother"], image: "", dates: "",
+        story: "Love is a member of the Rosewood Dynasty and the younger sibling of Francis. Add her full biography here, including her childhood, personality, education at Hogwarts, achievements, and the legacy she hopes to leave behind.",
+        facts: { "House": "Ravenclaw", "School": "Hogwarts School of Witchcraft and Wizardry", "Family": "Younger sibling of Francis" }
+      }
     ];
-    const treeEl=document.getElementById("tree"),profilesEl=document.getElementById("profiles"),modal=document.getElementById("modal");
-    const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    function portrait(person,cls=""){return person.image?'<img class="'+cls+'" src="'+esc(person.image)+'" alt="Portrait of '+esc(person.name)+'" onerror="this.outerHTML=\'<div class=\\\'placeholder\\\'>✦</div>\'">':'<div class="placeholder '+cls+'">✦</div>'}
-    function openBio(id){
-      const p=family.find(x=>x.id===id);if(!p)return;
-      document.getElementById("bio-role").textContent=p.role||"Family member";
-      document.getElementById("bio-name").textContent=p.name;
-      document.getElementById("bio-dates").textContent=p.dates||"";
-      document.getElementById("bio-story").textContent=p.story||"The biography of this family member has yet to be written.";
-      const image=document.getElementById("bio-initial");
-      if(p.image){image.outerHTML='<img id="bio-initial" src="'+esc(p.image)+'" alt="Portrait of '+esc(p.name)+'">';}
-      else {image.className="bio-placeholder";image.textContent=(p.name||"R").charAt(0);}
-      const facts=document.getElementById("bio-facts");facts.innerHTML="";
-      Object.entries(p.facts||{}).forEach(([k,v])=>{facts.insertAdjacentHTML("beforeend",'<div class="fact"><b>'+esc(k)+'</b><span>'+esc(v)+'</span></div>')});
-      modal.classList.add("open");document.body.style.overflow="hidden";
+
+    const treeEl = document.getElementById("tree");
+    const profilesEl = document.getElementById("profiles");
+    const modal = document.getElementById("modal");
+    const cardWidth = 156;
+    const cardHeight = 190;
+    const cardGap = 24;
+    const generationGap = 54;
+
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[char]));
+
+    function portraitMarkup(person) {
+      if (!person.image) return '<div class="placeholder" aria-hidden="true">✦</div>';
+      return '<img src="' + esc(person.image) + '" alt="Portrait of ' + esc(person.name) + '" onerror="this.hidden=true;this.nextElementSibling.hidden=false">' +
+        '<div class="placeholder" hidden aria-hidden="true">✦</div>';
     }
-    function card(p){return '<button class="person" data-person="'+esc(p.id)+'">'+portrait(p)+'<div class="name">'+esc(p.name)+'</div><div class="dates">'+esc(p.dates||"")+'</div><div class="tag">'+esc(p.role||"Family member")+'</div></button>'}
-    function renderTree(){
-      treeEl.innerHTML="";
-      const gens=[...new Set(family.map(p=>p.generation||1))].sort((a,b)=>a-b);
-      gens.forEach(g=>{const row=document.createElement("div");row.className="generation";family.filter(p=>(p.generation||1)===g).forEach(p=>row.insertAdjacentHTML("beforeend",card(p)));treeEl.appendChild(row)});
-      treeEl.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openBio(el.dataset.person)));
+
+    function openBio(id) {
+      const person = family.find(member => member.id === id);
+      if (!person) return;
+
+      document.getElementById("bio-role").textContent = person.role || "Family member";
+      document.getElementById("bio-name").textContent = person.name;
+      document.getElementById("bio-dates").textContent = person.dates || "";
+      document.getElementById("bio-story").textContent = person.story || "This biography has yet to be written.";
+
+      const portrait = document.getElementById("bio-portrait");
+      portrait.innerHTML = "";
+      if (person.image) {
+        const image = document.createElement("img");
+        image.src = person.image;
+        image.alt = "Portrait of " + person.name;
+        image.onerror = () => { portrait.className = "bio-placeholder"; portrait.textContent = (person.name || "R").charAt(0); };
+        portrait.className = "";
+        portrait.appendChild(image);
+      } else {
+        portrait.className = "bio-placeholder";
+        portrait.textContent = (person.name || "R").charAt(0);
+      }
+
+      const facts = document.getElementById("bio-facts");
+      facts.replaceChildren();
+      Object.entries(person.facts || {}).forEach(([label, value]) => {
+        const fact = document.createElement("div");
+        fact.className = "fact";
+        const heading = document.createElement("b");
+        heading.textContent = label;
+        const detail = document.createElement("span");
+        detail.textContent = value;
+        fact.append(heading, detail);
+        facts.appendChild(fact);
+      });
+
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.getElementById("close-modal").focus();
     }
-    function renderProfiles(){
-      profilesEl.innerHTML=family.map(p=>'<article class="profile-card" role="button" tabindex="0" data-person="'+esc(p.id)+'"><h3>'+esc(p.name)+'</h3><p>'+esc(p.role||"Family member")+' · '+esc(p.dates||"")+'</p><span class="view">Read biography →</span></article>').join("");
-      profilesEl.querySelectorAll("[data-person]").forEach(el=>{el.addEventListener("click",()=>openBio(el.dataset.person));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openBio(el.dataset.person)}})});
+
+    function makePersonCard(person) {
+      return '<button class="person" type="button" data-person="' + esc(person.id) + '">' +
+        portraitMarkup(person) +
+        '<div class="name">' + esc(person.name) + '</div>' +
+        '<div class="dates">' + esc(person.dates || "") + '</div>' +
+        '<div class="tag">' + esc(person.role || "Family member") + '</div></button>';
     }
-    function switchView(view){
-      ["tree","people","about"].forEach(v=>document.getElementById(v+"-view").hidden=v!==view);
-      document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
-      window.scrollTo({top:0,behavior:"smooth"});
+
+    function renderTree() {
+      treeEl.replaceChildren();
+      const generations = [...new Set(family.map(person => person.generation || 1))].sort((a, b) => a - b);
+      const positions = new Map();
+      const rowData = generations.map((generation, index) => {
+        const members = family.filter(person => (person.generation || 1) === generation);
+        const rowWidth = members.length * cardWidth + Math.max(0, members.length - 1) * cardGap;
+        const treeWidth = Math.max(720, ...generations.map(gen =>
+          family.filter(person => (person.generation || 1) === gen).length * cardWidth +
+          Math.max(0, family.filter(person => (person.generation || 1) === gen).length - 1) * cardGap
+        ) + 40);
+        const left = (treeWidth - rowWidth) / 2;
+        members.forEach((person, memberIndex) => {
+          positions.set(person.id, {
+            x: left + memberIndex * (cardWidth + cardGap) + cardWidth / 2,
+            top: index * (cardHeight + generationGap)
+          });
+        });
+        return { generation, members, treeWidth, index };
+      });
+
+      const treeWidth = rowData[0]?.treeWidth || 720;
+      const treeHeight = generations.length * cardHeight + Math.max(0, generations.length - 1) * generationGap;
+      treeEl.style.width = treeWidth + "px";
+      treeEl.style.height = treeHeight + "px";
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "tree-connectors");
+      svg.setAttribute("width", treeWidth);
+      svg.setAttribute("height", treeHeight);
+      svg.setAttribute("viewBox", "0 0 " + treeWidth + " " + treeHeight);
+
+      family.forEach(child => {
+        const childPosition = positions.get(child.id);
+        const parents = (child.parentIds || []).map(id => positions.get(id)).filter(Boolean);
+        if (!childPosition || !parents.length) return;
+        const joinY = childPosition.top - generationGap / 2;
+        const parentXs = parents.map(parent => parent.x);
+        const minX = Math.min(...parentXs);
+        const maxX = Math.max(...parentXs);
+        parents.forEach(parent => {
+          const line = document.createElementNS(svgNS, "path");
+          line.setAttribute("d", "M " + parent.x + " " + (parent.top + cardHeight) + " V " + joinY);
+          line.setAttribute("fill", "none");
+          line.setAttribute("stroke", "#b49a6a");
+          line.setAttribute("stroke-width", "1.2");
+          svg.appendChild(line);
+        });
+        if (parents.length > 1) {
+          const branch = document.createElementNS(svgNS, "path");
+          branch.setAttribute("d", "M " + minX + " " + joinY + " H " + maxX);
+          branch.setAttribute("fill", "none");
+          branch.setAttribute("stroke", "#b49a6a");
+          branch.setAttribute("stroke-width", "1.2");
+          svg.appendChild(branch);
+        }
+        const down = document.createElementNS(svgNS, "path");
+        down.setAttribute("d", "M " + ((minX + maxX) / 2) + " " + joinY + " V " + childPosition.top);
+        down.setAttribute("fill", "none");
+        down.setAttribute("stroke", "#b49a6a");
+        down.setAttribute("stroke-width", "1.2");
+        svg.appendChild(down);
+      });
+      treeEl.appendChild(svg);
+
+      rowData.forEach(({ generation, members, index }) => {
+        const block = document.createElement("div");
+        block.className = "generation-block";
+        block.style.position = "absolute";
+        block.style.top = (index * (cardHeight + generationGap)) + "px";
+        block.style.left = "0";
+        block.style.width = "100%";
+        const label = document.createElement("div");
+        label.className = "generation-label";
+        label.textContent = "Generation " + generation;
+        const row = document.createElement("div");
+        row.className = "generation";
+        row.innerHTML = members.map(makePersonCard).join("");
+        block.append(label, row);
+        block.querySelectorAll("[data-person]").forEach(card => {
+          card.addEventListener("click", () => openBio(card.dataset.person));
+        });
+        treeEl.appendChild(block);
+      });
     }
-    document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
-    document.getElementById("show-all").addEventListener("click",()=>switchView("people"));
-    document.getElementById("close-modal").addEventListener("click",()=>{modal.classList.remove("open");document.body.style.overflow=""});
-    modal.addEventListener("click",e=>{if(e.target===modal){modal.classList.remove("open");document.body.style.overflow=""}});
-    document.addEventListener("keydown",e=>{if(e.key==="Escape"){modal.classList.remove("open");document.body.style.overflow=""}});
-    renderTree();renderProfiles();
+
+    function renderProfiles() {
+      profilesEl.replaceChildren();
+      family.forEach(person => {
+        const card = document.createElement("article");
+        card.className = "profile-card";
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        const title = document.createElement("h3");
+        title.textContent = person.name;
+        const description = document.createElement("p");
+        description.textContent = [person.role, person.dates].filter(Boolean).join(" · ");
+        const link = document.createElement("span");
+        link.className = "view";
+        link.textContent = "Read biography →";
+        card.append(title, description, link);
+        card.addEventListener("click", () => openBio(person.id));
+        card.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openBio(person.id);
+          }
+        });
+        profilesEl.appendChild(card);
+      });
+    }
+
+    function switchView(view) {
+      ["tree", "people", "about"].forEach(name => {
+        document.getElementById(name + "-view").hidden = name !== view;
+      });
+      document.querySelectorAll(".nav-btn").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === view);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(button =>
+      button.addEventListener("click", () => switchView(button.dataset.view))
+    );
+    document.getElementById("show-all").addEventListener("click", () => switchView("people"));
+    document.getElementById("close-modal").addEventListener("click", closeBio);
+    modal.addEventListener("click", event => { if (event.target === modal) closeBio(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeBio(); });
+
+    function closeBio() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    renderTree();
+    renderProfiles();
   </script>
 </body>
 </html>
