@@ -214,13 +214,14 @@
       treeEl.replaceChildren();
       const generations = [...new Set(family.map(person => person.generation || 1))].sort((a, b) => a - b);
       const positions = new Map();
+      const rowWidths = generations.map(generation => {
+        const count = family.filter(person => (person.generation || 1) === generation).length;
+        return count * cardWidth + Math.max(0, count - 1) * cardGap;
+      });
+      const treeWidth = Math.max(720, ...rowWidths) + 40;
       const rowData = generations.map((generation, index) => {
         const members = family.filter(person => (person.generation || 1) === generation);
         const rowWidth = members.length * cardWidth + Math.max(0, members.length - 1) * cardGap;
-        const treeWidth = Math.max(720, ...generations.map(gen =>
-          family.filter(person => (person.generation || 1) === gen).length * cardWidth +
-          Math.max(0, family.filter(person => (person.generation || 1) === gen).length - 1) * cardGap
-        ) + 40);
         const left = (treeWidth - rowWidth) / 2;
         members.forEach((person, memberIndex) => {
           positions.set(person.id, {
@@ -228,10 +229,8 @@
             top: index * (cardHeight + generationGap)
           });
         });
-        return { generation, members, treeWidth, index };
+        return { generation, members, index };
       });
-
-      const treeWidth = rowData[0]?.treeWidth || 720;
       const treeHeight = generations.length * cardHeight + Math.max(0, generations.length - 1) * generationGap;
       treeEl.style.width = treeWidth + "px";
       treeEl.style.height = treeHeight + "px";
