@@ -40,19 +40,19 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 24p
 .book-card .descriptor{font:italic 17px "Cormorant Garamond",serif;color:#c0d0e4;margin:0 0 25px;min-height:42px}
 .book-card .open-label{margin-top:auto;border-top:1px solid #b5c8e05c;padding-top:15px;width:78%;font:9px Cinzel,serif;letter-spacing:.2em;text-transform:uppercase;color:#d2e3f8}
 .shelf-note{text-align:center;color:#8fa4c0;font:italic 16px "Cormorant Garamond",serif;margin:35px auto 0}
-.reader{max-width:1000px;margin:0 auto;animation:readerIn .45s ease both}
+.reader{max-width:900px;margin:0 auto;animation:readerIn .45s ease both}
 @keyframes readerIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .reader-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 15px;max-width:920px}
 .back,.turn{border:1px solid #8299ba;background:#142440;color:#dce9f8;padding:11px 17px;font:9px Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:.2s}
 .back:hover,.turn:hover:not(:disabled){background:#dce8f6;color:#142440;box-shadow:0 0 17px #a9d8ff35}
 .reader-title{font:11px Cinzel,serif;letter-spacing:.16em;color:#c6d8ef;text-align:center;text-transform:uppercase}
-.spread{display:grid;grid-template-columns:1fr 1fr;position:relative;padding:13px;border:1px solid #8296b4;background:linear-gradient(90deg,#0b1425,#273b5b 50%,#0b1425);box-shadow:0 25px 65px #020817aa;border-radius:4px;perspective:1500px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(100%,850px);margin:0 auto;position:relative;padding:13px;border:1px solid #8296b4;background:linear-gradient(90deg,#0b1425,#273b5b 50%,#0b1425);box-shadow:0 25px 65px #020817aa;border-radius:4px;perspective:1500px}
 .spread:before{content:"";position:absolute;left:50%;top:13px;bottom:13px;width:22px;transform:translateX(-50%);z-index:3;background:linear-gradient(90deg,#111a2b,#8194af 38%,#17243a 70%,#091322);box-shadow:0 0 10px #050b18}
-.page{position:relative;min-height:555px;padding:48px clamp(22px,5vw,60px) 55px;color:var(--ink);background:repeating-linear-gradient(0deg,#17263b05 0,#17263b05 1px,transparent 1px,transparent 5px),linear-gradient(110deg,#f3f5f6,#e4eaf0);overflow:hidden}
+.page{position:relative;min-height:590px;padding:52px clamp(26px,4vw,48px) 58px;color:var(--ink);background:repeating-linear-gradient(0deg,#17263b05 0,#17263b05 1px,transparent 1px,transparent 5px),linear-gradient(110deg,#f3f5f6,#e4eaf0);overflow:hidden}
 .page:first-child{border-radius:3px 0 0 3px;box-shadow:inset -16px 0 22px -20px #1d2c43}
 .page:last-child{border-radius:0 3px 3px 0;box-shadow:inset 16px 0 22px -20px #1d2c43}
 .page:after{content:"";position:absolute;inset:12px;border:1px solid #7890ae55;pointer-events:none}
-.page-inner{position:relative;z-index:1;min-height:445px;display:flex;flex-direction:column}
+.page-inner{position:relative;z-index:1;min-height:470px;display:flex;flex-direction:column}
 .page-num{position:absolute;bottom:19px;left:0;right:0;text-align:center;font:12px "Cormorant Garamond",serif;color:#7e8ea3}
 .page-ornament{text-align:center;color:#738eaf;font-size:18px;letter-spacing:.35em;margin-bottom:15px}
 .page-kicker{text-align:center;font:9px Cinzel,serif;letter-spacing:.22em;text-transform:uppercase;color:#6e829d}
@@ -61,7 +61,7 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 24p
 .page p{font:17px/1.72 "Cormorant Garamond",serif;color:#46556a;margin:0 0 14px}
 .page .quote{margin-top:15px;padding:14px 12px;border-top:1px solid #aebdd0;border-bottom:1px solid #aebdd0;text-align:center;font:italic 18px "Cormorant Garamond",serif;color:#647994}
 .page .closing{margin-top:auto;text-align:center;font:italic 15px "Cormorant Garamond",serif;color:#8090a4;padding-top:22px}
-.cover-page{min-height:555px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#36547b,#1a2c49 68%,#101d33);color:#e6effc}
+.cover-page{min-height:590px;display:flex;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#36547b,#1a2c49 68%,#101d33);color:#e6effc}
 .cover-page:after{inset:24px;border:1px solid #c2d8f177;outline:1px solid #c2d8f133;outline-offset:6px}
 .cover-inner{position:relative;z-index:1;padding:26px}
 .cover-star{font-size:52px;color:#d8eaff;text-shadow:0 0 24px #a6d4ff;margin-bottom:22px;animation:coverGlow 3.2s ease-in-out infinite alternate}
@@ -71,7 +71,8 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 24p
 .cover-page h3{font:italic 21px "Cormorant Garamond",serif;color:#c5d5e9}
 .cover-page p{color:#c2d1e4;text-align:center;font:16px/1.6 "Cormorant Garamond",serif}
 .cover-rule{width:75px;height:1px;background:#a9c2e0;margin:20px auto}
-.portrait{width:clamp(150px,22vw,220px);height:auto;max-height:270px;object-fit:cover;object-position:center 25%;margin:16px auto 22px;border:4px double #9bb5d4;box-shadow:0 0 0 6px #dceaff12,0 12px 30px #07132666;display:block}\n.book-card .shelf-portrait{width:116px;height:142px;object-fit:cover;object-position:center 25%;border:3px double #b9cee8;box-shadow:0 0 22px #a9d8ff30;margin:20px auto 18px;position:relative;z-index:1}
+.portrait{width:clamp(150px,22vw,220px);height:auto;max-height:270px;object-fit:cover;object-position:center 25%;margin:16px auto 22px;border:4px double #9bb5d4;box-shadow:0 0 0 6px #dceaff12,0 12px 30px #07132666;display:block}
+.book-card .shelf-portrait{width:116px;height:142px;object-fit:cover;object-position:center 25%;border:3px double #b9cee8;box-shadow:0 0 22px #a9d8ff30;margin:20px auto 18px;position:relative;z-index:1}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 17px;margin:18px 0}
 .facts div{border-top:1px solid #bdc9d7;padding-top:7px}
 .facts b{display:block;font:8px Cinzel,serif;letter-spacing:.13em;color:#71849d;text-transform:uppercase}
@@ -85,6 +86,18 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 24p
 .chapter-dot{width:7px;height:7px;border-radius:50%;border:1px solid #9db4d2;background:transparent;padding:0;cursor:pointer}
 .chapter-dot.active{background:#dceaff;box-shadow:0 0 10px #a9d8ff}
 .hidden{display:none!important}
+.spread.cover-only{grid-template-columns:minmax(0,520px);justify-content:center;max-width:560px}
+.editor-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:15px auto 0}
+.edit-btn,.editor-save,.editor-cancel,.editor-add,.editor-delete{border:1px solid #91a9c8;background:#182b49;color:#e3efff;padding:10px 15px;font:9px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.edit-btn:hover,.editor-save:hover,.editor-add:hover{background:#dce8f6;color:#142440}
+.editor-panel{max-width:720px;margin:18px auto;padding:24px;border:1px solid #8299ba;background:linear-gradient(145deg,#172b49,#0e1a30);box-shadow:0 18px 42px #02081799}
+.editor-panel h3{font:18px Cinzel,serif;font-weight:400;text-align:center;margin:0 0 8px;color:#eaf3ff}
+.editor-panel p{font:14px "Cormorant Garamond",serif;color:#b9cbe1;text-align:center;margin:0 0 18px}
+.editor-panel label{display:block;font:9px Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:#c5d8f0;margin:12px 0 6px}
+.editor-panel input,.editor-panel textarea{width:100%;padding:11px 12px;border:1px solid #7389a8;background:#e8edf3;color:#26364b;font:16px "Cormorant Garamond",serif;border-radius:2px}
+.editor-panel textarea{min-height:120px;resize:vertical;line-height:1.5}
+.editor-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.editor-status{text-align:center;color:#c5d8f0;font:13px "Cormorant Garamond",serif;margin-top:12px}
 @media(max-width:760px){header{padding-top:38px}.shelf{grid-template-columns:1fr;max-width:360px;gap:17px}.book-card{min-height:300px}.book-emblem{margin:18px auto}.book-card .descriptor{min-height:0;margin-bottom:18px}.spread{grid-template-columns:1fr;padding:9px}.spread:before{display:none}.page{min-height:510px;padding:40px 30px 50px}.page:first-child{display:none}.page:last-child{border-radius:2px;box-shadow:0 3px 12px #24364e20}.cover-page{min-height:510px}.reader-top{align-items:flex-start}.reader-title{padding-top:10px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
@@ -104,12 +117,14 @@ main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:10px 24p
 </section>
 <section id="reader" class="reader hidden">
  <div class="reader-top"><button class="back" id="back" type="button">← The bookshelf</button><div class="reader-title" id="reader-title">The volume</div><span style="width:112px"></span></div>
- <div class="spread">
+ <div class="spread" id="book-spread">
   <article class="page" id="left-page"><div class="page-inner" id="left-content"></div></article>
   <article class="page" id="right-page"><div class="page-inner" id="right-content"></div></article>
  </div>
  <div class="controls"><button class="turn" id="prev" type="button">← Previous</button><span class="page-count" id="page-count">Cover</span><button class="turn" id="next" type="button">Next →</button></div>
  <div class="chapter-dots" id="chapter-dots" aria-label="Jump to page"></div>
+ <div class="editor-tools"><button class="edit-btn" id="edit-page" type="button">✎ Edit this page</button><button class="edit-btn" id="add-page" type="button">＋ Add a page</button></div>
+ <section class="editor-panel hidden" id="editor-panel"><h3>Edit your archive</h3><p>Your changes are saved in this browser, so you can update your stories without editing any code.</p><label for="edit-chapter">Chapter label</label><input id="edit-chapter" placeholder="e.g. VII · A new chapter"><label for="edit-title">Page title</label><input id="edit-title"><label for="edit-subtitle">Subtitle</label><input id="edit-subtitle"><label for="edit-body">Page text (one paragraph per line)</label><textarea id="edit-body"></textarea><label for="edit-quote">Quote (optional)</label><input id="edit-quote"><div class="editor-actions"><button class="editor-save" id="save-page" type="button">Save changes</button><button class="editor-add" id="save-new-page" type="button">Add page</button><button class="editor-delete" id="delete-page" type="button">Delete page</button><button class="editor-cancel" id="cancel-edit" type="button">Close</button></div><div class="editor-status" id="editor-status" aria-live="polite"></div></section>
 </section>
 </main>
 <script>
@@ -140,7 +155,10 @@ const books={
   {chapter:"V · Questions",title:"Unanswered",subtitle:"The margins remain open",body:["What does Historius want? What does he know? Why is he present in Love's mind? What remains unexplained?","Keep every question here until evidence offers an answer."]}
  ]}
 };
-let activeBook=null,pageIndex=0;
+let activeBook=null,pageIndex=0,addingPage=false;
+function loadSavedBooks(){try{const saved=JSON.parse(localStorage.getItem("rosewoodArchiveBooks")||"{}");Object.keys(saved).forEach(id=>{if(books[id]&&Array.isArray(saved[id]))books[id].pages=saved[id]})}catch(e){}}
+function saveBooks(){try{localStorage.setItem("rosewoodArchiveBooks",JSON.stringify(Object.fromEntries(Object.keys(books).map(id=>[id,books[id].pages]))));document.getElementById("editor-status").textContent="Saved in this browser ✧";}catch(e){document.getElementById("editor-status").textContent="Your browser could not save this change. Check available storage.";}}
+loadSavedBooks();
 const shelf=document.getElementById("shelf-view"),reader=document.getElementById("reader"),left=document.getElementById("left-content"),right=document.getElementById("right-content");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function pageMarkup(p,n,book){
@@ -157,13 +175,23 @@ function renderReader(){
  document.querySelectorAll(".chapter-dot").forEach((b,i)=>b.classList.toggle("active",i===pageIndex));
  document.querySelectorAll(".page").forEach(el=>{el.animate([{opacity:.55,transform:"rotateY(-3deg)"},{opacity:1,transform:"rotateY(0)"}],{duration:280,easing:"ease-out"});});
 }
-function openBook(id){activeBook=id;pageIndex=0;shelf.classList.add("hidden");reader.classList.remove("hidden");const dots=document.getElementById("chapter-dots");dots.replaceChildren();books[id].pages.forEach((p,i)=>{const b=document.createElement("button");b.className="chapter-dot";b.type="button";b.title=p.chapter||p.title;b.setAttribute("aria-label","Go to "+(p.chapter||p.title));b.addEventListener("click",()=>{pageIndex=i;renderReader()});dots.appendChild(b)});renderReader();window.scrollTo({top:0,behavior:"smooth"});}
+function openBook(id){activeBook=id;pageIndex=0;shelf.classList.add("hidden");reader.classList.remove("hidden");const dots=document.getElementById("chapter-dots");dots.replaceChildren();books[id].pages.forEach((p,i)=>{const b=document.createElement("button");b.className="chapter-dot";b.type="button";b.title=p.chapter||p.title;b.setAttribute("aria-label","Go to "+(p.chapter||p.title));b.addEventListener("click",()=>{pageIndex=i;renderReader()});dots.appendChild(b)});renderReader();document.getElementById("editor-panel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});}
 function go(n){if(!activeBook)return;pageIndex=Math.max(0,Math.min(books[activeBook].pages.length-1,n));renderReader();}
 document.querySelectorAll("[data-book]").forEach(b=>b.addEventListener("click",()=>openBook(b.dataset.book)));
 document.getElementById("back").addEventListener("click",()=>{reader.classList.add("hidden");shelf.classList.remove("hidden");activeBook=null;window.scrollTo({top:0,behavior:"smooth"})});
 document.getElementById("prev").addEventListener("click",()=>go(pageIndex-1));document.getElementById("next").addEventListener("click",()=>go(pageIndex+1));
 document.addEventListener("keydown",e=>{if(reader.classList.contains("hidden"))return;if(e.key==="ArrowLeft")go(pageIndex-1);if(e.key==="ArrowRight")go(pageIndex+1);if(e.key==="Escape")document.getElementById("back").click()});
-const sparkleHost=document.getElementById("sparkles");
+
+function openEditor(isNew=false){addingPage=isNew;const panel=document.getElementById("editor-panel");const p=isNew?{chapter:"",title:"",subtitle:"",body:[],quote:""}:books[activeBook].pages[pageIndex];document.getElementById("edit-chapter").value=p.chapter||"";document.getElementById("edit-title").value=p.title||"";document.getElementById("edit-subtitle").value=p.subtitle||"";document.getElementById("edit-body").value=(p.body||[]).join("\\n");document.getElementById("edit-quote").value=p.quote||"";document.getElementById("save-page").classList.toggle("hidden",isNew);document.getElementById("save-new-page").classList.toggle("hidden",!isNew);document.getElementById("delete-page").classList.toggle("hidden",isNew||pageIndex===0);document.getElementById("editor-status").textContent="";panel.classList.remove("hidden");panel.scrollIntoView({behavior:"smooth",block:"center"});}
+function readEditor(){return {chapter:document.getElementById("edit-chapter").value,title:document.getElementById("edit-title").value,subtitle:document.getElementById("edit-subtitle").value,body:document.getElementById("edit-body").value.split("\\n").map(x=>x.trim()).filter(Boolean),quote:document.getElementById("edit-quote").value};}
+document.getElementById("edit-page").addEventListener("click",()=>openEditor(false));
+document.getElementById("add-page").addEventListener("click",()=>openEditor(true));
+document.getElementById("save-page").addEventListener("click",()=>{const p=readEditor();if(!p.title.trim()){document.getElementById("editor-status").textContent="Please give this page a title.";return;}books[activeBook].pages[pageIndex]={...books[activeBook].pages[pageIndex],...p};saveBooks();renderReader();});
+document.getElementById("save-new-page").addEventListener("click",()=>{const p=readEditor();if(!p.title.trim()){document.getElementById("editor-status").textContent="Please give this page a title.";return;}books[activeBook].pages.push(p);pageIndex=books[activeBook].pages.length-1;saveBooks();document.getElementById("editor-panel").classList.add("hidden");rebuildDots();renderReader();});
+function rebuildDots(){const dots=document.getElementById("chapter-dots");dots.replaceChildren();books[activeBook].pages.forEach((p,i)=>{const b=document.createElement("button");b.className="chapter-dot";b.type="button";b.title=p.chapter||p.title;b.setAttribute("aria-label","Go to "+(p.chapter||p.title));b.addEventListener("click",()=>{pageIndex=i;renderReader()});dots.appendChild(b)});}
+document.getElementById("delete-page").addEventListener("click",()=>{if(pageIndex===0)return;if(!confirm("Delete this page from this booklet?"))return;books[activeBook].pages.splice(pageIndex,1);pageIndex=Math.max(0,pageIndex-1);saveBooks();document.getElementById("editor-panel").classList.add("hidden");rebuildDots();renderReader();});
+document.getElementById("cancel-edit").addEventListener("click",()=>document.getElementById("editor-panel").classList.add("hidden"));
+\nconst sparkleHost=document.getElementById("sparkles");
 for(let i=0;i<42;i++){const s=document.createElement("span");s.className="sparkle";s.textContent=i%5===0?"✧":"✦";s.style.left=(Math.random()*100)+"%";s.style.top=(Math.random()*100)+"%";s.style.setProperty("--size",(7+Math.random()*12)+"px");s.style.setProperty("--duration",(2.8+Math.random()*5)+"s");s.style.setProperty("--delay",(-Math.random()*7)+"s");s.style.setProperty("--opacity",(0.25+Math.random()*.55));sparkleHost.appendChild(s);}
 </script>
 </body></html>
