@@ -267,7 +267,9 @@
           svg.appendChild(branch);
         }
         const down = document.createElementNS(svgNS, "path");
-        down.setAttribute("d", "M " + ((minX + maxX) / 2) + " " + joinY + " V " + childPosition.top);
+        const parentCenter = (minX + maxX) / 2;
+        const childBranchY = childPosition.top - 14;
+        down.setAttribute("d", "M " + parentCenter + " " + joinY + " V " + childBranchY + " H " + childPosition.x + " V " + childPosition.top);
         down.setAttribute("fill", "none");
         down.setAttribute("stroke", "#b49a6a");
         down.setAttribute("stroke-width", "1.2");
